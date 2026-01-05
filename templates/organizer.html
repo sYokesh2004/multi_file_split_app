@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FilesNest Organizer</title>
+    <link rel="icon" type="image/png" href="/static/img/FileNest_app_icon.png">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="home-body">
+
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/img/FileNest_app_icon.png" class="nav-logo">
+        <span class="brand">FilesNest</span>
+    </div>
+    <div class="nav-center">
+        <a href="/">Home</a>
+        <a href="#organizer">Organizer</a>
+    </div>
+    <div class="nav-right">
+        <button class="danger" onclick="quitApp()" data-tooltip="Stop FilesNest and close the app">Quit App</button>
+    </div>
+</nav>
+
+<div class="dashboard">
+
+    <!-- LEFT: Process -->
+    <section class="panel">
+        <h2>Folder Selection</h2>
+
+        <button class="primary" onclick="chooseFolders()" data-tooltip="Select folders to organize files">Add Folder</button>
+        <button class="secondary" onclick="runOrganizer()" data-tooltip="Start organizing selected folders">Organize</button>
+        <button class="danger" id="cancel-btn" onclick="cancel()" style="display:none;" data-tooltip="Stop current operation">Cancel</button>
+        <button class="danger" onclick="quitApp()" data-tooltip="Stop FilesNest and close the app">Quit App</button>
+
+        <div class="folder-list" id="folder-list"></div>
+    </section>
+
+    <!-- CENTER: Progress -->
+    <section class="panel">
+        <h2 data-tooltip="Real-time updates of file organization">Processing Status</h2>
+        <div class="progress-box" id="progress"></div>
+    </section>
+
+    <!-- RIGHT: History & Undo -->
+    <section class="panel">
+        <h2 data-tooltip="View and revert previous operations">Undo & History</h2>
+        <div class="history-box" id="history"></div>
+        <hr>
+        <div class="undo-box" id="undo-list"></div>
+        <hr>
+        <h3 data-tooltip="Files that couldn't be moved">Errors</h3>
+        <div class="error-box" id="errors"></div>
+    </section>
+
+</div>
+
+<script src="/static/js/app.js"></script>
+<script src="/static/js/organizer.js"></script>
+</body>
+</html>

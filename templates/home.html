@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FilesNest</title>
+    <link rel="icon" type="image/png" href="/static/img/FileNest_app_icon.png">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="home-body">
+
+<div id="splash">
+    <div class="splash-content">
+        <img src="/static/img/bytecraftex-icon-r.png" class="splash-logo">
+        <h1>ByteCraftex</h1>
+        <p>Crafting Reliable Software Solutions</p>
+        <div class="progress-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-text" id="progress-text">Starting...</div>
+
+    </div>
+</div>
+
+<nav class="navbar">
+    <div class="nav-left">
+        <img src="/static/img/FileNest_app_icon.png" class="nav-logo">
+        <span class="brand">FilesNest</span>
+    </div>
+    <div class="nav-center">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+    </div>
+    <div class="nav-right">
+        <button class="danger" onclick="quitApp()" data-tooltip="Stop FilesNest and close the app">Quit App</button>
+    </div>
+</nav>
+
+<section id="home" class="hero hero-split">
+
+    <div class="hero-left">
+        <h1>FilesNest</h1>
+        <p>Your personal offline productivity tools</p>
+
+        <div class="card-container">
+            <div class="tool-card" onclick="location.href='/organizer'" data-tooltip="Organize files by type into folders">
+                <div class="icon">📁</div>
+                <h2>Offline File Organizer</h2>
+                <p>Automatically organize your files</p>
+            </div>
+
+            <div class="tool-card" data-tooltip="Future: Analyze disk usage and find large files">
+                <div class="icon">📊</div>
+                <h2>Coming Soon</h2>
+                <p>Smart Storage Analytics</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-right">
+        <img src="/static/img/illustration_br.png" class="hero-illustration">
+    </div>
+
+</section>
+
+
+<section id="features" class="section">
+    <h2>Features</h2>
+    <div class="feature-grid">
+        <div class="feature">✔ 100% Offline Operation — no internet required</div>
+        <div class="feature">✔ Automatic file categorization (Images, Videos, Docs, Audio)</div>
+        <div class="feature">✔ Multi-folder selection and batch processing</div>
+        <div class="feature">✔ Safe undo for any operation — full rollback support</div>
+        <div class="feature">✔ Complete privacy — your data never leaves your device</div>
+        <div class="feature">✔ Operation history and activity logs</div>
+        <div class="feature">✔ Lightweight and fast performance</div>
+        <div class="feature">✔ Clean, modern and easy-to-use interface</div>
+    </div>
+</section>
+
+<section id="about" class="section">
+    <h2>About FilesNest</h2>
+    <p>
+        FilesNest is a privacy-first, offline file organization tool designed to help users keep their computers
+        clean, structured, and easy to manage. It automatically sorts files into meaningful categories while
+        giving users full control through batch processing, history tracking, and safe undo features.
+    </p>
+    <p>
+        Unlike cloud-based solutions, FilesNest works entirely offline, ensuring that your personal and
+        professional data never leaves your system. It is built with a focus on simplicity, transparency,
+        and reliability — making it ideal for students, professionals, and small teams.
+    </p>
+</section>
+
+<section id="mission" class="section">
+    <h2>Our Mission</h2>
+    <p>
+        Our mission is to simplify digital organization while respecting user privacy and control. 
+        We aim to build tools that are reliable, transparent, and easy to use — helping individuals and 
+        organizations stay productive without compromising their data security.
+    </p>
+</section>
+
+<section id="bytecraftex" class="section">
+    <h2>About ByteCraftex</h2>
+    <p>
+        ByteCraftex is a software studio focused on crafting reliable, efficient, and user-friendly digital solutions. 
+        We build products that solve real-world problems with a strong emphasis on quality, privacy, and usability.
+    </p>
+    <p>
+        Our goal is to empower users through thoughtful design and robust engineering — creating software that 
+        simply works and adds real value to everyday workflows.
+    </p>
+</section>
+
+<section id="vision" class="section">
+    <h2>Future Vision</h2>
+    <p>
+        FilesNest will continue evolving into a complete offline productivity suite with smart storage insights, 
+        intelligent file classification, and optional AI-assisted organization — all while remaining fast, 
+        lightweight, and privacy-first.
+    </p>
+</section>
+
+
+<footer class="footer">
+    <div class="footer-content">
+        © 2025 <strong>ByteCraftex</strong>. All rights reserved.
+    </div>
+</footer>
+
+<script>
+(function () {
+    const splash = document.getElementById("splash");
+    const bar = document.getElementById("progress-bar");
+    const text = document.getElementById("progress-text");
+
+    if (sessionStorage.getItem("splashShown")) {
+        splash.style.display = "none";
+        return;
+    }
+
+    sessionStorage.setItem("splashShown", "true");
+
+    let progress = 0;
+
+    const steps = [
+        "Initializing UI...",
+        "Loading modules...",
+        "Preparing workspace...",
+        "Finalizing..."
+    ];
+
+    let stepIndex = 0;
+
+    const interval = setInterval(() => {
+        progress += 1;
+        bar.style.width = progress + "%";
+
+        if (progress % 25 === 0 && stepIndex < steps.length) {
+            text.textContent = steps[stepIndex];
+            stepIndex++;
+        }
+
+        if (progress >= 100) {
+            clearInterval(interval);
+            text.textContent = "Ready!";
+            setTimeout(() => {
+                splash.style.opacity = "0";
+                setTimeout(() => splash.style.display = "none", 500);
+            }, 400);
+        }
+    }, 20);
+})();
+</script>
+
+<script src="/static/js/app.js"></script>
+
+
+</body>
+</html>
